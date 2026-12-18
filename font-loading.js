@@ -4,8 +4,8 @@
   if (!document.fonts || !window.FontFace) return;
   const base = document.currentScript.src;
   const faces = [
-    ['Lab Song', 'book-song-regular.woff2?v=5.4', '400', '100 599', '微积分'],
-    ['Lab Song', 'book-song-bold.woff2?v=5.4', '700', '600 900', '微积分'],
+    ['Lab Song', 'book-song-regular.woff2?v=5.5', '400', '100 599', '微积分'],
+    ['Lab Song', 'book-song-bold.woff2?v=5.5', '700', '600 900', '微积分'],
     ['STIX Two Math', 'stix-two-math.woff2?v=5.3', '400', '400', '∫'],
   ];
   window.calculusFontsReady = Promise.allSettled(faces.map(async ([family, path, weight, range, sample]) => {

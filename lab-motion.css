@@ -100,3 +100,46 @@
  content:"";position:absolute;z-index:1;left:var(--end);top:.62rem;height:1.32rem;border-left:1px dashed #698678;pointer-events:none;
 }
 [data-comparison="ftc"] .waterfall-evidence .evidence-fall{background:#f9f8f3;border:2px solid #9b432d}
+
+/* V5.5: the dark plate carries geometry; the controls sit on quiet paper. */
+.lab-card .lab-figure { background:#142d27; border-color:#35584c; border-radius:.82rem; }
+.lab-card .lab-focus {
+ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:.65rem;
+ margin:0 clamp(.55rem,1.6vw,1.05rem); padding:.65rem 0 .52rem;
+ border-bottom:1px solid #36564c; color:#e1ece3; font-size:.87rem; line-height:1.52;
+}
+.lab-focus-label { color:#a9dfc9; font-weight:750; letter-spacing:.06em; white-space:nowrap; }
+.lab-card .lab-meta { gap:.37rem 1.14rem; padding:.65rem clamp(.55rem,1.6vw,1.06rem); }
+.lab-card .legend-key { align-items:center; }
+.lab-card .legend-key::before { width:1rem; height:0; border-top:2px solid var(--key); background:none; border-radius:0; transform:none; }
+.lab-card .legend-key.dash::before { border-top-style:dashed; }
+.lab-card .legend-key.fill::before { height:.55rem; border:1px solid var(--key); background:color-mix(in srgb,var(--key) 36%,transparent); }
+.lab-card .lab-scenes { background:#f2f5ed; border-color:#d0dbce; padding:.6rem .78rem .7rem; border-radius:.73rem; margin-bottom:.65rem; }
+.lab-card .lab-play { min-height:44px; padding-inline:.75rem; transition:background-color 140ms ease; }
+.lab-card .lab-play::before {
+ content:""; width:.57rem; height:.69rem; background:#fff; display:block; margin-inline-end:.13rem;
+ clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.lab-card .lab-play[data-playing=true]::before { clip-path:polygon(0 0,32% 0,32% 100%,0 100%,0 0,68% 0,100% 0,100% 100%,68% 100%,68% 0); }
+.lab-card .lab-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr)); gap:.37rem; }
+.lab-card [data-scene] { text-align:start; justify-content:flex-start; min-height:44px; border-color:#c8d4c7; transition:background-color 140ms ease,border-color 140ms ease; }
+.lab-card [data-scene] span { background:transparent; color:#49675a; width:1.25rem; border-radius:0; font-variant-numeric:tabular-nums; border-right:1px solid #b9c9be; margin-right:.06rem; padding-right:.25rem; }
+.lab-card [data-scene][aria-pressed=true] span { background:transparent; color:#175141; border-color:#87ad99; }
+.lab-card .lab-scene-note { margin:.68rem 0 0; min-height:3.25em; border-inline-start:2px solid #91b3a2; padding:.18rem .65rem; }
+.lab-progress { height:3px; overflow:hidden; background:#2b4c40; }
+.lab-progress i { display:block; height:100%; background:#9ee0c7; transform:scaleX(var(--progress,0)); transform-origin:left; }
+.lab-card .lab-svg .plot-annotation { stroke:#19342e; }
+.lab-svg text { font-variant-numeric:tabular-nums; }
+@media(max-width:560px) {
+ .lab-card .lab-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .lab-card .lab-scene-note { min-height:4.9em; }
+ .lab-card .lab-focus { gap:.44rem; }
+}
+.lab-figure-stage.split-figure { display:grid; grid-template-columns:minmax(0, 1fr) minmax(7.25rem, 24%); align-items:center; gap:.1rem; }
+.lab-section-view { min-width:0; margin:.55rem .6rem .32rem 0; padding:.48rem .25rem; text-align:center; color:#e1ece3; border-left:1px solid #36564c; }
+.lab-section-view strong,.lab-section-view span { font-size:.85rem; display:block; }
+.lab-section-view svg { max-width:13rem; margin-inline:auto; }
+@media(max-width:680px){.lab-figure-stage.split-figure{grid-template-columns:1fr}.lab-section-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:.2rem .55rem;margin:0 .55rem .4rem;border-left:0;border-top:1px solid #36564c}.lab-section-view strong,.lab-section-view span{grid-column:1}.lab-section-view svg{grid-row:1/3;grid-column:2;max-width:7rem}}
+.lab-card .lab-focus:has(.lab-focus-value){grid-template-columns:auto minmax(0,1fr) auto}
+.lab-focus-value{color:#fff0e3;background:#1e4036;border:1px solid #46695b;padding:.14rem .42rem;border-radius:.28rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.82rem}
+@media(max-width:530px){.lab-card .lab-focus:has(.lab-focus-value){grid-template-columns:minmax(0,1fr) auto;row-gap:.2rem}.lab-focus-label{grid-column:1}.lab-focus-value{grid-row:1;grid-column:2}.lab-focus>span:nth-child(2){grid-row:2;grid-column:1/-1}}
