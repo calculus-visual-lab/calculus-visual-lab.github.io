@@ -67,7 +67,7 @@ return '纵轴表示 y/K，模型取增长率 r=1。虚线 y/K=1 对应承载上
 add('limits/ideas','分段图像与竖线检验','输入 x',[-2,2,.1,.5],[-2.2,2.2,-1.35,3.25],(g,x)=>{
 const f=t=>t<0?1+t:1+t*t/2;g.curve(f,-2,2);g.line(x,-1.2,x,f(x),'green',true);g.dot(x,f(x));return '蓝线由 x<0 的 1+x 和 x≥0 的 1+x²/2 拼成。竖线 x='+n(x)+' 只交一次，对应唯一输出 '+n(f(x))+'。';});
 add('continuity/methods','同一拼接点，左右极限未必相等','右支起点 k',[-1,3,.1,.4],[-2.1,2.1,-2.3,5.2],(g,k)=>{
-g.curve(x=>1+x,-2,0);g.curve(x=>k+x*x/2,0,2,'green');g.dot(0,k);g.line(-2,1,0,1,'blue',true);return '左支为 1+x，右支为 k+x²/2 并包含 x=0。左右极限分别为 1 和 '+n(k)+'；只有 k=1 时连续。';});
+g.curve(x=>1+x,-2,0);g.curve(x=>k+x*x/2,0,2,'green');if(Math.abs(k-1)>1e-9)g.dot(0,1,'blue',true);g.dot(0,k);return '左支为 1+x，右支为 k+x²/2 并包含 x=0。左右极限分别为 1 和 '+n(k)+'；只有 k=1 时连续。';});
 add('derivatives/methods','链式法则：外层斜率乘内层斜率','输入 x',[-1.5,1.5,.05,.7],[-1.65,1.65,-.25,5.3],(g,x)=>{
 const d=4*x**3;g.curve(t=>t**4,-1.5,1.5);g.line(x-.34,x**4-.34*d,x+.34,x**4+.34*d,'green');g.dot(x,x**4);return '将 x↦x² 和 u↦u² 复合，得到 x⁴。内层斜率 2x='+n(2*x)+'，在 u=x² 处外层斜率 2u='+n(2*x*x)+'，积为 '+n(d)+'。';});
 add('derivatives/elementary','自然对数的斜率随 x 衰减','切点 x',[.3,4,.05,1.4],[0,4.25,-2,1.7],(g,x)=>{
@@ -88,7 +88,7 @@ add('multivariate/methods','固定方向后的曲线，与切平面的截线','�
 const t=d*Math.PI/180,a=Math.cos(t),b=Math.sin(t),v=x=>(1+x*a)**2+(1+x*b)**2,m=2*(a+b);g.curve(v,-1.5,1.5);g.curve(x=>2+m*x,-1.5,1.5,'green',true);g.dot(0,2);return '沿 (cos θ,sin θ) 切过 (1,1)，比较 z=x²+y² 与切平面。横轴为沿该方向的有符号位移，截线斜率是 '+n(m)+'。θ=0° 与 90° 分别对应两个偏导。';});
 add('multivariate/taylor-two','二阶项随截面方向改变','方向 θ（度）',[0,180,1,32],[-1.53,1.53,-5.4,6],(g,d)=>{
 const t=d*Math.PI/180,a=Math.cos(t),b=Math.sin(t),c=a*a+2*a*b-b*b;
-g.curve(x=>c*x*x+.18*x**3,-1.5,1.5);g.curve(x=>c*x*x,-1.5,1.5,'green',true);g.dot(0,0);return '沿 (cos θ,sin θ) 比较含三阶项的原曲面截线与二次近似。对二次型 x²+2xy−y²，方向二阶系数为 '+n(c)+'；它等于方向向量夹住 Hessian 再除以 2。';});
+g.curve(x=>c*x*x+.18*(a*x)**3,-1.5,1.5);g.curve(x=>c*x*x,-1.5,1.5,'green',true);g.dot(0,0);return '蓝线截自 x²+2xy−y²+0.18x³，绿虚线保留二次项。对二次型 x²+2xy−y²，方向二阶系数为 '+n(c)+'；它等于方向向量夹住 Hessian 再除以 2。';});
 add('multiple/methods','雅可比因子就是面积缩放率','横向缩放 a',[.25,2,.05,1.35],[-.19,3.3,-.17,1.5],(g,a)=>{
 g.trace([[0,0],[1,0],[1,1],[0,1],[0,0]],'green',true);g.fill([[0,0],[a,0],[a+.65,1],[.65,1]],'blue');g.trace([[0,0],[a,0],[a+.65,1],[.65,1],[0,0]]);return '把单位正方形经 (u,v)↦(au+0.65v,v) 映到蓝色平行四边形。剪切只改变形状，|det J|=a='+n(a)+'，也是面积。';});
 add('line-integrals/ideas','方向会改变功的符号，不改变弧长','沿圆转过的角度（度）',[-270,270,5,90],[-1.9,1.9,-1.5,1.5],(g,d)=>{
@@ -101,10 +101,58 @@ add('surface/methods','旋度通量与边界环流共用一个方向','圆盘半
 const pts=seq(0,2*Math.PI,100).map(a=>[r*Math.cos(a),r*Math.sin(a)]);g.fill(pts,'blue');g.trace(pts);g.dot(r,0);g.line(r,0,r,.33,'rust');return '从 +z 方向俯视圆盘；右端橙线标出逆时针切向。F=(−y,x,0) 的旋度向上分量是 2，两边积分都为 2πR²='+n(2*Math.PI*r*r)+'。';});
 add('ode/ideas','方向场与平衡解先于分离变量','初始值 y₀',[-2,2,.1,1],[0,4.15,-2.3,2.3],(g,y)=>{
 g.line(0,0,4,0,'green',true);for(let x=.2;x<4;x+=.43)for(let z=-2;z<=2;z+=.5){g.line(x-.1,z+.1*z,x+.1,z-.1*z,'green');}g.curve(t=>y*Math.exp(-t),0,4);g.dot(0,y);return '模型 y′=−y：每小段斜率为 −y。水平虚线 y=0 是独立的平衡解；非零初值沿 y=y₀e⁻ᵗ 衰减，但不会在有限时刻穿过 0。';});
+const axisLabels={
+ 'limits/methods':['项号 n','项值 aₙ'],
+ 'limits/infinity':['x','f(x)'],
+ 'limits/ideas':['输入 x','输出 y'],
+ 'continuity/connections':['x','f(x)'],
+ 'continuity/methods':['x','f(x)'],
+ 'derivatives/methods':['x','x⁴'],
+ 'derivatives/connections':['x','函数值'],
+ 'derivatives/elementary':['x','ln x'],
+ 'derivatives/related-rates':['平面 x','平面 y'],
+ 'derivatives/hyperbolic':['x','函数值'],
+ 'mvt/ideas':['x','f(x)'],
+ 'mvt/methods':['x','函数值'],
+ 'mvt/newton':['x','f(x)'],
+ 'mvt/elasticity':['价格 p','需求量 q'],
+ 'taylor/methods':['x','误差'],
+ 'taylor/connections':['x','函数值或部分和'],
+ 'antiderivatives/ideas':['x','F(x)'],
+ 'antiderivatives/methods':['原坐标 x / 新坐标 u','被积函数'],
+ 'antiderivatives/connections':['x','被积函数'],
+ 'definite/connections':['x','F(x)'],
+ 'definite/quadrature':['x','函数值'],
+ 'applications/methods':['x','函数值或平均值'],
+ 'applications/force-work':['位移','力'],
+ 'curves/parametric-calculus':['x','y'],
+ 'space/ideas':['水平分量','竖直分量'],
+ 'space/methods':['水平分量','竖直分量'],
+ 'multivariate/chain-implicit':['x','y'],
+ 'multivariate/methods':['截面位移','高度 z'],
+ 'multivariate/taylor-two':['截面位移 t','高度 z'],
+ 'multimax/ideas':['截面位移 t','高度 z'],
+ 'multimax/connections':['可行位置 x','目标值'],
+ 'multiple/methods':['水平坐标','竖直坐标'],
+ 'line-integrals/ideas':['x','y'],
+ 'line-integrals/methods':['x','y'],
+ 'line-integrals/green-flux':['x','y'],
+ 'surface/ideas':['水平分量','竖直分量'],
+ 'surface/methods':['x','y'],
+ 'ode/ideas':['时间 t','状态 y'],
+ 'ode/methods':['时间 t','状态 y'],
+ 'ode/logistic':['时间 t','状态 y/K']
+};
+const metricGraphs=new Set(['derivatives/related-rates','curves/parametric-calculus','space/ideas','space/methods','multivariate/chain-implicit','multiple/methods','line-integrals/ideas','line-integrals/methods','line-integrals/green-flux','surface/ideas','surface/methods']);
 const ink={blue:'#285b92',green:'#19755f',rust:'#b54c34'};
 let serial=0;
-function graph([xmin,xmax,ymin,ymax],id){
+function graph([xmin,xmax,ymin,ymax],id,key){
  const out=[],left=48,right=527,top=16,bottom=228;
+ if(metricGraphs.has(key)){
+  const target=(right-left)/(bottom-top),dx=xmax-xmin,dy=ymax-ymin;
+  if(dx/dy>target){const extra=(dx/target-dy)/2;ymin-=extra;ymax+=extra;}
+  else{const extra=(dy*target-dx)/2;xmin-=extra;xmax+=extra;}
+ }
  const X=x=>left+(x-xmin)*(right-left)/(xmax-xmin),Y=y=>bottom-(y-ymin)*(bottom-top)/(ymax-ymin);
  const at=([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2);
  const trace=(ps,c='blue',dash=false)=>out.push('<polyline points="'+ps.map(at).join(' ')+'" fill="none" stroke="'+ink[c]+'" stroke-width="2.5" '+(dash?'stroke-dasharray="6 5"':'')+' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>');
@@ -113,16 +161,16 @@ function graph([xmin,xmax,ymin,ymax],id){
  const axes=(xmin<=0&&xmax>=0?'<path d="M'+X(0)+' 16V228"/>':'')+(ymin<=0&&ymax>=0?'<path d="M48 '+Y(0)+'H527"/>':'');
  return {trace,curve:(f,a,b,c,d)=>trace(seq(a,b,110).map(x=>[x,f(x)]),c,d),line:(x,y,u,v,c,d)=>trace([[x,y],[u,v]],c,d),
  fill:(ps,c='blue')=>out.push('<polygon points="'+ps.map(at).join(' ')+'" fill="'+ink[c]+'" fill-opacity=".16"/>'),
- dot:(x,y,c='rust')=>out.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" fill="'+ink[c]+'" stroke="#f9fcf8" stroke-width="2"/>'),
+ dot:(x,y,c='rust',open=false)=>out.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" fill="'+(open?'#f2f7f1':ink[c])+'" stroke="'+(open?ink[c]:'#f9fcf8')+'" stroke-width="2"/>'),
  circle:(r,c,d)=>trace(seq(0,Math.PI*2,90).map(t=>[r*Math.cos(t),r*Math.sin(t)]),c,d),
- html:label=>'<svg viewBox="0 0 544 260" role="img" aria-label="'+esc(label)+'"><defs><clipPath id="'+id+'"><rect x="48" y="16" width="479" height="212"/></clipPath></defs><rect x="48" y="16" width="479" height="212" rx="8" fill="#f2f7f1"/><g class="calc-cv-grid">'+grid+'</g><g fill="none" stroke="#859b91">'+axes+'</g><g clip-path="url(#'+id+')">'+out.join('')+'</g></svg>'};
+ html:label=>'<svg viewBox="0 0 544 272" role="img" aria-label="'+esc(label)+'"><defs><clipPath id="'+id+'"><rect x="48" y="16" width="479" height="212"/></clipPath></defs><rect x="48" y="16" width="479" height="212" rx="8" fill="#f2f7f1"/><g class="calc-cv-grid">'+grid+'</g><g fill="none" stroke="#859b91">'+axes+'</g><g clip-path="url(#'+id+')">'+out.join('')+'</g></svg>'};
 }
 function mount(host,key){
  const viz=table[key];if(!host||!viz)return false;
  const id='calc-cv-'+(++serial),[min,max,step,start]=viz.limits;
  host.innerHTML='<figure class="calc-cv" aria-labelledby="'+id+'-title"><header><small>概念图</small><h3 id="'+id+'-title">'+esc(viz.title)+'</h3></header><div class="calc-cv-img"></div><div class="calc-cv-ctrl"><label for="'+id+'-control">'+esc(viz.control)+'</label><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'" id="'+id+'-control"><output for="'+id+'-control"></output></div><figcaption></figcaption></figure>';
  const slider=host.querySelector('input'),output=host.querySelector('output'),caption=host.querySelector('figcaption'), image=host.querySelector('.calc-cv-img');
- const paint=()=>{const g=graph(viz.bounds,id),value=Number(slider.value),explain=viz.draw(g,value);image.innerHTML=g.html(viz.title+'。'+explain);caption.textContent=explain;output.textContent=n(value);};
+ const paint=()=>{const g=graph(viz.bounds,id,key),value=Number(slider.value),explain=viz.draw(g,value);const axes=axisLabels[key];image.innerHTML=g.html(viz.title+'。'+explain)+(axes?'<p class="calc-cv-axis-note">横轴：'+esc(axes[0])+' · 纵轴：'+esc(axes[1])+'</p>':'');caption.textContent=explain;output.textContent=n(value);};
  slider.addEventListener('input',paint);paint();return true;
 }
 window.CALC_CONCEPT_VIZ={mount,has:key=>Object.hasOwn(table,key)};

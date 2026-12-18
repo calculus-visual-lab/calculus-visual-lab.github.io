@@ -128,7 +128,7 @@ function laboratoryRow(key){
 function showLabs(){
  const groups=groupsForLabs();
  const guidedCount=Object.keys(LABS).filter(guided).length;
- main.innerHTML='<header class="section lab-directory-head"><div><p class="eyebrow">微积分实验室</p><h1>交互实验</h1><p class="muted">先写下预测，只改变一个参数，再比较读数与预测。如果两者不符，回到该课的定义和条件，找出差异从哪里来。</p></div><div class="lab-directory-count"><strong>'+Object.keys(LABS).length+'</strong><span>个实验 · '+guidedCount+' 个可分步播放</span></div></header><div class="section lab-directory-body"><nav class="track-jumps" aria-label="选择实验主题">'+groups.map(([title],i)=>'<button type="button" data-lab-jump="'+i+'">'+esc(title)+'</button>').join('')+'</nav>'+groups.map(([title,keys],i)=>'<section class="lab-directory-group track" id="lab-group-'+i+'"><h2 tabindex="-1">'+esc(title)+'</h2><ul>'+keys.map(laboratoryRow).join('')+'</ul></section>').join('')+'</div>';
+ main.innerHTML='<header class="section lab-directory-head"><div><p class="eyebrow">微积分实验室</p><h1>交互实验</h1><p class="muted">每个实验都标明函数或模型、图线代表的量以及参数的作用。沿实验页底部的课程链接，可以继续读对应的定义、定理与推导。</p></div><div class="lab-directory-count"><strong>'+Object.keys(LABS).length+'</strong><span>个实验 · '+guidedCount+' 个可分步播放</span></div></header><div class="section lab-directory-body"><nav class="track-jumps" aria-label="选择实验主题">'+groups.map(([title],i)=>'<button type="button" data-lab-jump="'+i+'">'+esc(title)+'</button>').join('')+'</nav>'+groups.map(([title,keys],i)=>'<section class="lab-directory-group track" id="lab-group-'+i+'"><h2 tabindex="-1">'+esc(title)+'</h2><ul>'+keys.map(laboratoryRow).join('')+'</ul></section>').join('')+'</div>';
  for(const control of main.querySelectorAll('[data-lab-jump]')){
   control.addEventListener('click',()=>jumpTo(document.getElementById('lab-group-'+control.dataset.labJump)));
  }
@@ -183,7 +183,12 @@ function showLesson(l){
  const hasTheory=items(l.blocks).some(b=>b.formula||b.tex||!proseBodies.has(typeof b==='string'?b:b.text));
  const steps=[[true,'lesson-concept','概念讲解'],[visual||inlineLab,'lesson-lab','图解'],[hasTheory,'lesson-theory','定义与推导'],[true,'lesson-bridge','知识衔接']];
  const jumpNav='<nav class="lesson-jumps" aria-label="本课内容">'+steps.filter(x=>x[0]).map(([,id,label])=>'<button type="button" data-lesson-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
- const visualBlock=visual||inlineLab?'<section id="lesson-lab" class="lesson-chunk lesson-visual"><h2>图解与动态演示</h2>'+(visual?'<div id="concept-viz-mount"></div>':'')+(!visual&&inlineLab?'<div id="concept-lab-mount"></div>':'')+(hasLab?'<p class="lesson-lab-tools"><a href="'+labLink(l.lab)+'">'+(visual?'打开相关完整实验':'单独打开实验')+'</a><a href="'+labLink(l.lab,true)+'">用于课堂投影</a></p>':'')+'</section>':'';
+ const figure=concept?.figure;
+ const chartLead=figure?'<div class="figure-reading"><p id="figure-model"><strong>图中对象</strong> '+inline(figure.setup)+'</p><p id="figure-reading"><strong>操作与观察</strong> '+inline(figure.read)+'</p></div>':'';
+ const chartEnd=figure?'<div class="figure-takeaway"><p id="figure-takeaway"><strong>图与结论</strong> '+inline(figure.takeaway)+'</p></div>':'';
+ const plotMount=visual?'<div id="concept-viz-mount"></div>':inlineLab?'<div id="concept-lab-mount"></div>':'';
+ const visualBlock=plotMount?'<section id="lesson-lab" class="lesson-chunk lesson-visual" aria-labelledby="figure-title"><h2 id="figure-title">图解与动态演示</h2>'+chartLead+'<div class="figure-stage" role="group"'+(figure?' aria-labelledby="figure-title" aria-describedby="figure-model figure-reading figure-takeaway"':' aria-labelledby="figure-title"')+'>'+plotMount+'</div>'+chartEnd+(hasLab?'<p class="lesson-lab-tools"><a href="'+labLink(l.lab)+'">'+(visual?'查看相关实验':'单独打开实验')+'</a><a href="'+labLink(l.lab,true)+'">课堂投影</a></p>':'')+'</section>':'';
+
  const extras=(ex&&items(ex.steps).length?chunk('例题',(ex.title?'<h3>'+inline(ex.title)+'</h3>':'')+'<ol>'+ex.steps.map(s=>'<li>'+inline(s)+'</li>').join('')+'</ol>','example','lesson-example'):'')
   +(quiz?chunk('检查理解','<form id="lesson-quiz"><fieldset><legend>'+inline(quiz.question)+'</legend>'+quiz.options.map((s,i)=>'<label class="quiz-option"><input type="radio" name="quiz-answer" value="'+i+'"> <span>'+inline(s)+'</span></label>').join('')+'<button type="submit" class="button">检查答案</button><p class="quiz-feedback" role="status" hidden></p></fieldset></form>','quiz','lesson-check'):'')+challengeBlock(l.challenge);
  main.innerHTML='<div class="lesson-wrap">'+miniNav(l)+'<article class="article"><div class="crumb"><span><a href="#home">学习路线</a></span><span>'+esc(l.module.title)+'</span><span>第 '+(index+1)+' / '+all.length+' 课</span></div><h1>'+esc(l.title)+'</h1>'
@@ -241,7 +246,8 @@ const aliases=[['泰勒','taylor'],['格林','green'],['斯托克斯','stokes'],
 const variants=t=>aliases.find(pair=>pair.includes(t))||[t];
 const searchIndex=all.map(l=>{
  const title=normalize(l.title), topic=normalize([l.module.title,l.module.summary,...items(l.tags),...items(l.module.tags)].join(' '));
- const content=normalize([l.question,l.intro,...items(l.blocks).map(b=>[b.title,b.text,b.formula].join(' '))].join(' '));
+ const c=CONCEPTS[l.route];
+ const content=normalize([c?.lead,c?.bridge,...items(c?.sections).map(parts=>parts.join(' ')),...Object.values(c?.figure??{}),...items(l.blocks).map(b=>[b.title,b.text,b.formula].join(' '))].join(' '));
  return {l,title,topic,content};
 });
 function drawSearch(){

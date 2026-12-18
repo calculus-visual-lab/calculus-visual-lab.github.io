@@ -16,3 +16,11 @@
 .lesson-extras>summary{cursor:pointer;min-block-size:44px;padding:.7rem 0;color:#386252;font-size:var(--step-0);font-weight:650;}
 .lesson-extras .lesson-chunk{margin-block:1.2rem;}
 @media print{.lesson-extras,.lesson-lab-tools{display:none!important}.concept-bridge{background:none}}
+/* The model, control and interpretation form one reading sequence. */
+.figure-reading{margin-block:.85rem 1.05rem;display:grid;gap:.7rem;max-inline-size:min(100%,var(--reading))}
+.figure-reading p,.figure-takeaway p{margin:0;font-size:var(--step-1);line-height:1.74;overflow-wrap:anywhere}
+.figure-reading strong,.figure-takeaway strong{font-weight:750;color:#195747;margin-inline-end:.32rem}
+.figure-reading strong{background:#e5f1e9;border-radius:.3rem;padding:.09rem .3rem}
+.figure-stage{min-width:0}
+.figure-takeaway{margin-top:.85rem;padding:.66rem .88rem;background:#edf5ef;border-inline-start:3px solid #43876d;max-inline-size:min(100%,var(--reading))}
+@media(max-width:430px){.figure-reading strong,.figure-takeaway strong{display:table;margin-block-end:.22rem}}

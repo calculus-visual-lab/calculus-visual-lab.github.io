@@ -13,3 +13,4 @@
 .calc-cv figcaption{font-size:.95rem;line-height:1.7;background:#f1f6f1;border-left:3px solid #19755f;padding:.63rem .8rem;color:#314e43}
 @container(max-width:420px){.calc-cv-grid text{font-size:19px}}
 @media(max-width:430px){.calc-cv-ctrl{grid-template-columns:1fr auto;gap:.12rem .65rem}.calc-cv-ctrl input{grid-column:1/-1;grid-row:2}}
+.calc-cv-axis-note{font-size:.91rem;line-height:1.45;color:#31574a;margin:0 0 .3rem;text-align:center;overflow-wrap:anywhere}
