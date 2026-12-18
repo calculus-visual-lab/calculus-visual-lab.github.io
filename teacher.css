@@ -1,0 +1,53 @@
+:root{--bg:#f8faf8;--ink:#142722;--sub:#4e6158;--accent:#145843;--secondary:#b34f36;--line:#d8ded6;--light:#e6eee8;--white:#ffffff;color-scheme:light;font-family:"Lab Sans","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.78}
+a{color:var(--accent);text-underline-offset:.24em}a:hover{color:var(--ink)}:focus-visible{outline:3px solid #147e75;outline-offset:4px;border-radius:2px}
+.wrap{width:min(1100px,calc(100% - 3.5rem));margin-inline:auto}.bar{border-bottom:1px solid var(--line);background:var(--white)}.barin,.footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem}.bar a{text-decoration:none}.brand{font-weight:750;color:var(--ink)}.brand span{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:.45rem;background:var(--ink);color:#b6f3dd;font-size:1.4rem;line-height:1;margin-right:.45rem}
+.skip{position:absolute;top:-12rem;left:.75rem;background:var(--white);padding:.5rem}.skip:focus{top:.75rem;z-index:4}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(1.2rem,5vw,5rem);padding-block:clamp(2.6rem,8vw,6.3rem) 3rem}
+.kicker{font:700 .79rem/1.5 ui-monospace,monospace;letter-spacing:.15em;color:var(--accent);margin:0 0 .8rem}
+h1,h2,h3{line-height:1.28;margin:0;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+h1{font-size:clamp(2.35rem,5.8vw,4.2rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.65rem,4vw,2.6rem);margin:0 0 .7rem}
+h3{font-size:1.29rem}.lead{font-size:1.08rem;color:var(--sub);max-width:35rem;margin:1.4rem 0 0}
+figure{margin:0;background:var(--light);border:1px solid var(--line);border-radius:.9rem;padding:1rem}svg{width:100%;height:auto;display:block}figcaption{color:var(--sub);text-align:center;font-size:.875rem;padding-bottom:.35rem}
+.jump{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;border-block:1px solid var(--line);padding:.85rem 0;margin-bottom:2rem}
+.sec{padding:2rem 0 2.8rem;border-bottom:1px solid var(--line);scroll-margin-block:1rem}.sec>p:not(.kicker){max-width:50rem;color:var(--sub)}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-top:1.4rem}.terms article,.callout{background:var(--white);border:1px solid var(--line);padding:clamp(1rem,3vw,1.75rem);border-radius:.8rem}
+dl{margin:1rem 0 0}dt{color:var(--accent);font-weight:750;margin-top:.9rem}dd{margin:0;color:var(--sub)}.callout{margin-top:1.3rem;background:var(--light)}.callout p{margin-bottom:0}.rules li,.terms li{margin-block:.4rem}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;background:var(--white);table-layout:fixed}caption{text-align:left;font-weight:700;margin-bottom:.4rem}th,td{border:1px solid var(--line);vertical-align:top;padding:.7rem .75rem;text-align:left;overflow-wrap:break-word}thead th{background:var(--ink);color:#fff}thead th:first-child{width:19%}[scope=row]{color:var(--accent)}.refs li{margin-block:.35rem}.footer{font-size:.9rem;color:var(--sub);padding-block:1.5rem}
+@media(max-width:680px){.wrap{width:calc(100% - 1.7rem)}.hero,.terms{grid-template-columns:1fr}.hero{gap:1.5rem}.hero figure{max-width:23rem}.bar .brand{font-size:.93rem}.jump{gap:.5rem 1rem}th,td{padding:.48rem .35rem}thead th:first-child{width:22%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111}.bar,.jump,.footer{display:none}.wrap{width:100%}.hero,.sec{padding:0 0 1rem}.terms{gap:1rem}.callout,article{break-inside:avoid}}
+.practicehero{padding:clamp(2.6rem,8vw,6.3rem) 0 2.8rem}.practicehero h1{max-width:20ch}
+.problem{max-width:60rem;background:var(--white);border:1px solid var(--line);border-radius:.85rem;padding:clamp(1.05rem,3vw,1.75rem);margin:1.2rem 0}.problem :is(p,ol){max-width:48rem}.problem details{padding:.48rem 0;border-top:1px solid var(--line)}.problem summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.35rem 0}.problem li{margin-block:.4rem}
+@media print{.problem{break-inside:avoid}.practicehero{padding:0 0 1rem}}
+main {scroll-margin-top:1rem}
+h1,h2,h3{font-family:"Lab Serif","Noto Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:normal;font-weight:700}
+h1,h2,h3 {text-wrap:balance}
+.bar {border-top:3px solid var(--accent)}
+.brand span{background:var(--accent);color:var(--white)}
+.lead{line-height:1.85;text-wrap:pretty}.kicker{color:var(--secondary);letter-spacing:.09em}
+.hero figure{padding:clamp(.7rem,2vw,1.4rem);background:linear-gradient(135deg,var(--light),#f8faf6);border-radius:.6rem}
+.lesson-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 1.5rem}.lesson-chips a{display:inline-block;padding:.4rem .85rem;border:1px solid var(--line);border-radius:2rem;background:var(--white);text-decoration:none}.lesson-chips a:hover{background:var(--light)}
+.guide-session{padding:1.45rem max(1rem,3vw);border:1px solid var(--line);background:var(--white);border-radius:.65rem;scroll-margin-top:1rem}
+.meta,.lesson-link {color:var(--sub);font-size:.9rem;margin:.5rem 0 1rem}
+.timeline {list-style:none;padding:0;margin:1.15rem 0 0;max-width:61rem}
+.timeline li {border-inline-start:2px solid var(--line);padding:0 0 .9rem 1.15rem}
+.timeline strong {color:var(--accent)}
+.table-scroll{overflow:auto;max-width:100%;padding-bottom:.3rem}.table-scroll table{min-width:560px}
+.problem{position:relative;border-radius:.65rem;margin-top:1.4rem}.problem h3{font-size:clamp(1.25rem,3vw,1.6rem)}.problem details{padding:.6rem .37rem}.problem details[open]{background:#f7faf6}.problem details > :is(p,ol){padding-right:.5rem}.problem summary:hover{text-decoration:underline}.problem summary::marker{color:var(--secondary)}
+.problem :is(p,ol),.timeline{overflow-wrap:anywhere}
+@media(max-width:680px){.barin{gap:.7rem}.barin>a:last-child{white-space:nowrap;font-size:.83rem}.lesson-chips{gap:.4rem}.lesson-chips a{padding:.4rem .65rem;font-size:.92rem}.guide-session{padding:1rem}.timeline li{padding-left:.65rem}}
+@media print{details>*{display:block!important}.table-scroll{overflow:visible}.table-scroll table{min-width:0}}
+.math-line{border:1px solid var(--line);background:#f4f6f0;max-width:100%;overflow-x:auto;padding:.7rem 1rem;margin-block:.75rem}.math-line math{margin-inline:auto;color:var(--ink);font-size:clamp(1rem,2.2vw,1.25rem)}.problem .math-line{max-width:min(100%,48rem)}
+.gateway{padding-left:1.4rem}.gateway li{margin:.6rem 0}.gateway strong{font-weight:750}
+
+/* Navigation, exercise reading measure and printed teaching copy. */
+@media screen{
+  .jump a,.lesson-chips a,.problem summary{min-block-size:44px}
+  .jump a{display:inline-flex;align-items:center}
+  .problem details[open]{border-inline-start:2px solid var(--accent);padding-inline-start:.75rem}
+  .problem{border-radius:.28rem}
+  .problem p:not(.kicker),.problem ol,.timeline{line-height:1.85}
+  .problem .lesson-link{margin-block:.9rem}
+}

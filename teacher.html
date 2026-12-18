@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="微积分可视化实验室教师用指南：两学期路线、实验课堂脚本、评价量表及数学审校标准。">
+<title>教师指南 · 微积分可视化实验室</title>
+<link rel="stylesheet" href="fonts.css?v=4"><link rel="stylesheet" href="teacher.css?v=4">
+</head>
+<body>
+<a href="#main" class="skip">跳至正文</a>
+<header class="bar"><div class="wrap barin"><a class="brand" href="index.html"><span aria-hidden="true">∫</span> 微积分可视化实验室</a><a href="index.html">回到课程</a></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="hero">
+<div><p class="kicker">教师用 · 概念讲解 · 课堂投影</p><h1>从概念讲解<br>到课堂演示</h1><p class="lead">每份教案从先修知识和要讲清的概念出发，安排投影、图形解释与定理条件。课堂讨论跟在讲解之后，用来核对学生能否把图上的观察说成清楚的论证。</p></div>
+<figure>
+<svg viewBox="0 0 420 230" role="img" aria-labelledby="vtitle vdesc"><title id="vtitle">从黎曼矩形到曲线下的面积</title><desc id="vdesc">五个右端矩形覆盖递增的二次曲线下方区域，矩形的总面积高估定积分。</desc><defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="#c8d8d2" stroke-width="1"/></pattern></defs><path d="M30 22h360v180H30z" fill="url(#grid)"/><g fill="#7fd0bd" fill-opacity=".37" stroke="#19816e" stroke-width="1.4"><path d="M55 188V182h61v6Z"/><path d="M116 188V165h61v23Z"/><path d="M177 188V137h61v51Z"/><path d="M238 188V97h61v91Z"/><path d="M299 188V45h61v143Z"/></g><path d="M55 188 Q207.5 188 360 45" fill="none" stroke="#152239" stroke-width="3.5"/><path d="M54 29v159h329" fill="none" stroke="#152239" stroke-width="1.5"/><text x="368" y="41" fill="#152239" font-size="13">f(x)</text><text x="384" y="185" fill="#152239" font-size="13">x</text></svg>
+<figcaption>右端矩形给出上方近似。哪一个假设保证了这个方向？</figcaption>
+</figure>
+</section>
+<nav class="jump" aria-label="本页章节"><a href="#plan">学期路线</a><a href="#workshop">课堂脚本</a><a href="#assessment">课程评价</a><a href="#accuracy">审校规则</a><a href="#refs">参考课程</a></nav>
+<section class="sec" id="plan"><p class="kicker">教学进度</p><h2>两学期路线</h2><p>以下是每学期 16 周的排课示例。每周可安排两次概念讲解、一次图解讨论或实验。只有一学期时，可先教完单变量微积分，把多元和向量部分留给后续课程。</p>
+<div class="terms">
+<article><h3>上学期 · 单变量、累积与逼近</h3><dl>
+<dt>第 1–3 周</dt><dd>函数、数列、函数极限、连续；理解数值表和图像怎样支持猜想，学会用定义或左右极限论证。</dd>
+<dt>第 4–6 周</dt><dd>导数、求导规则、隐函数、线性化、中值定理；辨别可导、连续与切线存在的关系。</dd>
+<dt>第 7–8 周</dt><dd>单调、凹凸、极值、洛必达与泰勒；完成一题带边界的最优化和一题带误差界的近似。</dd>
+<dt>第 9–11 周</dt><dd>原函数、黎曼和、微积分基本定理和积分技巧；比较换元、分部积分和部分分式。</dd>
+<dt>第 12–13 周</dt><dd>定积分应用、数值积分与反常积分；区分有向积分与几何面积，识别无穷端点和内部奇点。</dd>
+<dt>第 14–16 周</dt><dd>数项级数、幂级数和收敛区间；检验两端点，整理近似误差，完成期末综合实验。</dd></dl></article>
+<article><h3>下学期 · 多变量、区域与方向</h3><dl>
+<dt>第 1–2 周</dt><dd>参数曲线、极坐标、空间向量；从参数运行方向过渡到曲面法向。</dd>
+<dt>第 3–5 周</dt><dd>多元极限、偏导和全微分、链式法则、梯度与切平面；比较沿路径的反例和真正的极限证明。</dd>
+<dt>第 6–7 周</dt><dd>Hessian、约束极值；列出内部、边界及奇异候选，并比较目标值。</dd>
+<dt>第 8–10 周</dt><dd>二重与三重积分、坐标变换和雅可比；在动手计算前画域、标方向、列积分限。</dd>
+<dt>第 11–14 周</dt><dd>线积分、曲面积分、Green、Stokes 和散度定理；从曲线方向、曲面法向与区域边界确定符号。</dd>
+<dt>第 15–16 周</dt><dd>常微分方程入门：分离变量、线性方程、平衡解与数值步进；用解析解检查近似轨迹。</dd></dl></article>
+</div>
+<div class="callout"><h3>用三个问题确定从哪里开始</h3>
+<ul class="gateway">
+<li><strong>能分别读出极限和点值吗？</strong> 先做练习册的「图像挖去一点」；若把约分与连续混为一谈，从函数极限和连续开始。</li>
+<li><strong>能说出切线的斜率和截距吗？</strong> 若能求导却不能写切线，先补线性近似。之后再学二元全微分和切平面，比较一阶模型的写法。</li>
+<li><strong>能画出积分区域并标好方向吗？</strong> 若只会代公式，从有向定积分与参数曲线开始。二重积分、格林公式和曲面通量放在随后。</li>
+</ul>
+<p><a href="practice.html#starter">给学生布置入门检查</a></p></div>
+</section>
+<section class="sec" id="workshop"><p class="kicker">四份可直接使用的概念教案</p><h2>课堂脚本</h2>
+<p>投影前先让学生独立写下预测和理由。先让每组固定其余参数，只改变一个量。汇报时分两栏记录：左栏写观察，右栏写能支持结论的条件或计算。</p>
+<nav class="lesson-chips" aria-label="各课堂脚本"><a href="#secant-class">01 · 切线</a><a href="#class">02 · 定积分</a><a href="#local-class">03 · 多元极限</a><a href="#green-class">04 · 格林公式</a></nav>
+<article class="guide-session" id="secant-class">
+<h3>01 · 当第二个点移走，为什么还会有斜率？</h3>
+<p class="meta">35 分钟 · 先修：函数图像、直线斜率 · <a href="index.html#lab/secant/classroom">投影割线实验</a></p>
+<ol class="timeline">
+<li><strong>0–6 分钟｜先估。</strong> 在纸上画 y=x²，固定横坐标 1。让学生取另一点横坐标 2、1.5、0.5，算三条割线斜率。追问：让第二个点分别从左、右靠近，两个方向上的斜率是否趋于同一个值？</li>
+<li><strong>6–17 分钟｜再推。</strong> 保持固定点不动，投影改变间距 h。把 (1+h)²−1 除以 h，先注明 h≠0，再化成 2+h。若有人直接代 h=0，请他指出式中哪一步曾除以 h。</li>
+<li><strong>17–27 分钟｜换一个函数。</strong> 改为 |x| 在原点。分别沿正、负方向取第二点。两边斜率为 1、−1；区分「图上能画一条经过原点的直线」和「差商有双侧极限」。</li>
+<li><strong>27–35 分钟｜退出题。</strong> 用差商定义求 x³ 在 x=1 的导数，并写出切线。参考答案：差商为 3+3h+h²，导数为 3，切线 y=1+3(x−1)。挑战：证明切线与曲线之差在 x=1 附近是二阶量。</li>
+</ol></article></section>
+<section class="sec" id="class"><p class="kicker">课堂 02 · 定积分</p><h2>50 分钟课堂：从面积近似到累积</h2><p>先修：函数图像、分割区间与有限求和。目标：能够说明矩形和如何近似有向积分，并用微积分基本定理解释累积函数的变化率。<br><a href="index.html#lab/riemann/classroom">投影黎曼和实验</a> · <a href="index.html#lab/ftc/classroom">投影累积函数实验</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="50 分钟课堂活动表"><table><caption>课堂分工</caption><thead><tr><th scope="col">时间</th><th scope="col">课堂活动</th><th scope="col">可观察的产出</th></tr></thead><tbody>
+<tr><th scope="row">0–5 分钟</th><td>投影 y=x² 在 [0,2] 的图。每人先预测左、右端矩形的偏差方向。</td><td>写下一个方向和一条理由。</td></tr>
+<tr><th scope="row">5–15 分钟</th><td>在实验中只改变分割数 n。固定 n=4 后再切换取样方式。</td><td>得出左端 7/4、右端 15/4、中点 21/8；把大小关系与单调、凸性分别联系。</td></tr>
+<tr><th scope="row">15–27 分钟</th><td>把有限和写成 Σ f(xᵢ*)Δxᵢ；板书等分右端和，取极限得到 8/3。</td><td>解释 Δxᵢ 为什么不可省，并说出连续函数可积。</td></tr>
+<tr><th scope="row">27–38 分钟</th><td>定义 F(x)=∫₀ˣ cos t dt，比较 F(x+h)−F(x) 的窄条与 cos x·h。</td><td>得到 F′(x)=cos x，解释证明中连续性用在何处。</td></tr>
+<tr><th scope="row">38–45 分钟</th><td>迁移至 y=x 在 [−1,1]：先画正负区域，再分别算有向积分和几何面积。</td><td>报告有向积分 0、几何面积 1，并说明何时应分段积分。</td></tr>
+<tr><th scope="row">45–50 分钟</th><td>退出题：对连续函数 f，求 d/dx ∫₁ˣ² f(t)dt，并解释 x=0 的情形。</td><td>正确答为 2x f(x²)，x=0 时为 0；须写出链式法则。</td></tr>
+</tbody></table></div>
+<div class="callout"><h3>板书补问：中点误差靠什么判断？</h3><p>递增保证同一等分下左端和不大于积分、右端和不小于积分。中点和在本例偏小是因为 x² 凸；可在每个小区间将关于中点对称的两点配对，用凸性不等式比较。不要把第二个结论归因于单调性。</p></div>
+</section>
+<section class="sec" id="local-class"><p class="kicker">课堂 03 · 多元极限</p><h2>多元极限：沿路径验证与整体逼近</h2><p>40 分钟 · 先修：一元极限、函数复合 · <a href="index.html#lab/multilim/classroom">投影多元极限实验</a></p>
+<ol class="timeline">
+<li><strong>0–9 分钟｜制造分歧。</strong> 给出原点外的函数 x²y/(x⁴+y²)。一半学生沿 x 轴和 y 轴代入；另一半选直线 y=mx。把结果写在黑板上。沿直线 y=mx，m≠0 时化简为 mx/(x²+m²)，趋于 0；m=0 时函数值恒为 0。先不判定二元极限。</li>
+<li><strong>9–20 分钟｜找另一条路。</strong> 提示「让分母两项同阶」。沿 y=x² 有 x²y=x⁴，分母 2x⁴，函数恒为 1/2；两条路径的极限不同，故总极限不存在。</li>
+<li><strong>20–32 分钟｜对照一个真极限。</strong> 令分子改为 x³y。由 2|x²y|≤x⁴+y² 得 |x³y/(x⁴+y²)|≤|x|/2。请学生说出为什么这回对每个趋近方式都适用。</li>
+<li><strong>32–40 分钟｜退出题。</strong> 说明「沿所有过原点的直线趋于 0」在哪个例子成立，却仍不足以推出总极限；再用一个不依赖路径的上界写出第二个例子的证明。</li>
+</ol></section>
+<section class="sec" id="green-class"><p class="kicker">课堂 04 · 格林公式</p><h2>格林公式：区域在左与边界取向</h2><p>45 分钟 · 先修：平面曲线参数化、二重积分 · <a href="index.html#lesson/line-integrals/connections">打开格林公式课程</a></p>
+<ol class="timeline">
+<li><strong>0–9 分钟｜选方向。</strong> 每组画单位圆和半径 2 的同心圆。沿外边逆时针走，在图上标左手一侧；再给内圆定向，使环形区域始终位于左手一侧。</li>
+<li><strong>9–23 分钟｜先算边界。</strong> 取 F=(−y/2,x/2)。在逆时针半径 R 圆上，参数化给出环流 πR²。两条边界带符号相加得到 4π−π=3π。若有人加成 5π，请他沿自己画的内边界走一段检查左右。</li>
+<li><strong>23–35 分钟｜再算区域。</strong> 平面旋度是 1，面积为 3π。用同样的方向规则，解释把区域任意切成相邻两块时，共享边的两份积分为什么抵消。</li>
+<li><strong>35–45 分钟｜退出题。</strong> 若内圆半径为 r、外圆半径为 R，且 0&lt;r&lt;R，写出总环流。挑战：换成 F=(−y,x)/(x²+y²)，解释为什么环形区域用格林公式没问题，实心圆盘则不能直接套用（原点处未定义）。</li>
+</ol></section>
+<section class="sec" id="assessment"><p class="kicker">作业与评分</p><h2>用推理评分，而不只看读数</h2>
+<div class="terms"><article><h3>平时与期末</h3><ul><li><strong>课前诊断 10%</strong>：看图读量、因式分解、基本三角及坐标理解。</li><li><strong>实验记录 20%</strong>：同一实验至少记录两组参数，同时报告预测、测量、误差来源。</li><li><strong>书面证明与计算 30%</strong>：公式推导、反例、可用条件、单位与区间。</li><li><strong>综合任务 40%</strong>：选一个连续变化问题，给出模型、图、推导、检验和解释。</li></ul></article>
+<article><h3>单个实验报告 · 10 分</h3><ul><li><strong>预测与原因 2 分</strong>：在操作前写明自己预期看见什么。</li><li><strong>数据与可复现 2 分</strong>：列参数、步长或区间，保留单位。</li><li><strong>数学依据 4 分</strong>：关键步骤正确，说明定义、假设和例外。</li><li><strong>解释与迁移 2 分</strong>：区分数值近似与精确值，换一个例子再验证。</li></ul></article></div>
+<div class="callout"><h3>综合选题：从边际回到总量</h3><p>设边际成本 C′(q)=2q+4，且 C(0)=20。学生应由积分得到 C(q)=q²+4q+20，解释常数和边际成本的量纲。再将价格设为 p=14、产量域设为 q∈[0,8]，用一阶条件和边界比较得到 q=5，利润最大值 5。固定成本在已给定的利润函数内；若题目另给停产和退出选择，必须重新明确可行方案和成本。</p></div>
+</section>
+<section class="sec" id="accuracy"><p class="kicker">备课清单</p><h2>课堂实验的五条审校规则</h2><ol class="rules">
+<li><strong>把条件放在结论之前。</strong>交代定义域、光滑性、闭区间、边界以及方向。用定理给结论，不能把图上的趋势当作一般证明。</li>
+<li><strong>用断点检验画法。</strong>左右极限分开表示，空心点与函数值分开；竖直渐近线处不跨越连线。</li>
+<li><strong>用解析值校准近似。</strong>同屏区分精确式、有限近似和误差；网格、截断阶数、时间步长变动时，更新标签和值。</li>
+<li><strong>对照正反两个例子。</strong>例如连续未必可导；偏导存在未必连续；通项趋零不保证级数收敛；沿有限条路径结果一致不能证明多元极限存在。</li>
+<li><strong>翻转一次方向。</strong>外边界正向、洞的内边界及法向方向应明确；线积分与曲面积分应按定义核对变号规则。</li>
+</ol></section>
+<section class="sec" id="refs"><p class="kicker">延伸资料</p><h2>拓展阅读</h2><p>课程采用独立的教学组织。以下开放资料可用于补充例题、证明与习题。</p>
+<ul class="refs">
+<li><a href="https://www.3blue1brown.com/topics/calculus">3Blue1Brown · 微积分系列</a>：可对照导数、积分、泰勒如何从一幅图提炼出一个问题。</li>
+<li><a href="https://mathinsight.org/">Math Insight · 多元微积分</a>：可对照方向、曲面和向量场的图示。</li>
+<li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/">MIT 18.01SC · 单变量微积分</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/syllabus/">MIT 18.02SC · 多变量微积分课程大纲</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/">MIT 18.03SC · 微分方程</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/preface">OpenStax Calculus · 三卷导读</a></li>
+</ul></section>
+</main>
+<footer class="wrap footer"><span>微积分可视化实验室 · 教师指南</span><a href="practice.html">综合练习</a></footer>
+</body>
+</html>

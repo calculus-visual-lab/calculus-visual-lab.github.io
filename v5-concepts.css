@@ -1,0 +1,18 @@
+/* Concept-led reading rhythm: text establishes the model; the figure carries
+   the change; formal assumptions and further reading follow on the same page. */
+.article .lesson-lead{font-weight:550;color:#29443a;max-inline-size:min(100%,38ic);font-size:var(--step-2);line-height:1.75}
+.concept-narrative{margin-block:clamp(1.9rem,4.3vw,3.4rem) .8rem}
+.concept-narrative>h2,.lesson-visual>h2{padding-block-end:.58rem;border-bottom:1px solid #b3c4b6}
+.concept-part{margin-block:clamp(1.6rem,3.2vw,2.75rem);max-inline-size:min(100%,var(--reading));}
+.concept-part h3{margin-block:0 .55rem;color:#234d3e;}
+.concept-part p,.concept-bridge p{font-size:var(--step-1);line-height:1.91;margin:0}
+.concept-narrative .concept-part{margin-block:1.15rem 0}
+.lesson-visual{margin-block:clamp(1.45rem,4vw,3.1rem);min-inline-size:0}
+.lesson-visual .lab-card{margin-block:.8rem 0}
+.lesson-visual h2 + div{margin-top:.85rem}
+.concept-bridge{max-inline-size:min(100%,var(--reading));background:#eef5ee;border-inline-start:3px solid #468270;padding:clamp(.85rem,3vw,1.55rem);}
+.concept-bridge a{display:inline-block;padding-block:.68rem .25rem;font-weight:650;}
+.lesson-extras{margin-block:2.1rem 0;border-block:1px solid #aebfb2;max-inline-size:min(100%,var(--reading));}
+.lesson-extras>summary{cursor:pointer;min-block-size:44px;padding:.7rem 0;color:#386252;font-size:var(--step-0);font-weight:650;}
+.lesson-extras .lesson-chunk{margin-block:1.2rem;}
+@media print{.lesson-extras,.lesson-lab-tools{display:none!important}.concept-bridge{background:none}}
