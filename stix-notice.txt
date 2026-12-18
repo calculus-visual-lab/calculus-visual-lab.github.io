@@ -1,0 +1,24 @@
+公式字体试排：字体与渲染来源
+
+课程页选用 STIX Two Math。公式有同源 TeX 生成的 SVG 轮廓和 MathML。正文另使用 STIX Two Math 的 WOFF2 字形子集。
+字体授权：STIX-Two-Math-OFL.txt；原始字体来自 STIX Fonts Project 的 STIXTwoMath.input.ttf。
+
+页面使用 MathJax 4.1.3 的 TeX 输入和 SVG 输出生成路径。公式路径是三个字体的预先排版，
+样张不分发 MathJax JavaScript、字体程序或字体安装文件。排版引擎和这三个 MathJax 字体包的
+npm 元数据均标记为 Apache-2.0；上游字体的原始署名和许可见各自项目。
+
+MathJax 4 SVG 字体文档
+https://docs.mathjax.org/en/stable/output/fonts.html
+
+MathJax SVG 字体包 4.1.3
+https://www.npmjs.com/package/@mathjax/mathjax-stix2-font
+https://www.npmjs.com/package/@mathjax/mathjax-newcm-font
+https://www.npmjs.com/package/@mathjax/mathjax-pagella-font
+
+字体上游
+STIX Two Math — STIX Fonts Project；SIL Open Font License 1.1
+https://github.com/stipub/stixfonts
+New Computer Modern — Antonis Tsolomitis 等；GUST Font License
+https://ctan.org/pkg/newcomputermodern
+TeX Gyre Pagella Math — GUST e-foundry；GUST Font License
+https://ctan.org/pkg/tex-gyre-math-pagella

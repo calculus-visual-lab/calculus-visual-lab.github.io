@@ -172,3 +172,14 @@ body:has(.classroom)>.top,body:has(.classroom)>.footer{display:none}
 .prereq summary{min-height:2.65rem;align-content:center;font-weight:650;cursor:pointer}
 .prereq p{margin:.45rem 0}
 .prereq a{display:inline-block;margin-bottom:.3rem}
+
+
+/* STIX Two Math outlines and parallel, accessible MathML from the same TeX. */
+.stix-figure{position:relative;display:inline-block;white-space:nowrap}
+.stix-figure>.visually-hidden{inset:0 auto auto 0;clip-path:inset(50%)}
+.stix-figure>svg{display:inline;max-width:none;height:auto;overflow:visible}
+.formula .stix-figure{margin:.18em 0}
+.formula .eq-row{text-align:center}
+@container (width < 535px){
+ .formula .eq-narrow .stix-figure{font-size:1.075em}
+}

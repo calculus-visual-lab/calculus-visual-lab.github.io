@@ -21,7 +21,19 @@
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(e=>check(e.target))):null;
  const observed=new Set();
  function render(el,tex,displayMode) {
-  if(!window.katex || typeof tex!=='string' || !tex) return false;
+  if(typeof tex!=='string' || !tex) return false;
+  const stix=window.CALC_STIX?.[(displayMode?'D:':'I:')+tex];
+  if(stix){
+   const [graphic,mathml]=stix;
+   // Generated locally from committed course TeX, not from user or URL input.
+   const figure=document.createElement('span');
+   figure.className='stix-figure';
+   figure.innerHTML=graphic+'<span class="visually-hidden">'+mathml+'</span>';
+   el.replaceChildren(figure);
+   el.dataset.mathFont='stix-two';
+   return true;
+  }
+  if(!window.katex) return false;
   try {
    window.katex.render(tex,el,{displayMode,throwOnError:true,strict:'ignore',trust:false,output:'htmlAndMathml'});
    return true;

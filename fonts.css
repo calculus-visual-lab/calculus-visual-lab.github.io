@@ -1,3 +1,15 @@
 @font-face{font-family:Lab Sans;src:url('book-sans.woff2?v=4') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Lab Serif;src:url('book-serif.woff2?v=4') format('woff2');font-weight:700 900;font-style:normal;font-display:swap}
 :root{--sans:"Lab Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Lab Serif","Noto Serif CJK SC","Songti SC","STSong","SimSun",Georgia,serif;--math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+
+/* Standard STIX glyphs for inline notation and plot labels; Chinese falls
+   through to the site's existing CJK body face. */
+@font-face{
+ font-family:"STIX Two Math";src:url('stix-two-math.woff2?v=5.3') format('woff2');
+ font-weight:400;font-style:normal;font-display:swap;
+ unicode-range:U+0020-007E,U+00A0-024F,U+02B0-052F,U+1E00-1FFF,U+2000-23FF,U+2500-27FF,U+2900-2BFF,U+1D400-1D7FF;
+}
+.lesson-wrap :is(.lesson-lead,.concept-part p,.block p,.figure-reading p,.figure-takeaway p,.concept-bridge p,.callout p,.lesson-extras li),
+.lesson-wrap .inline-math,
+.lesson-wrap svg text,.calc-cv-grid text,
+body.math-supplement main :is(p,li,td,dd){font-family:"STIX Two Math",var(--sans, "Lab Sans"),system-ui,sans-serif}
