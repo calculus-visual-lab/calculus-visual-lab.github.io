@@ -24,3 +24,6 @@
 .figure-stage{min-width:0}
 .figure-takeaway{margin-top:.85rem;padding:.66rem .88rem;background:#edf5ef;border-inline-start:3px solid #43876d;max-inline-size:min(100%,var(--reading))}
 @media(max-width:430px){.figure-reading strong,.figure-takeaway strong{display:table;margin-block-end:.22rem}}
+
+/* Keep the second reading stage discoverable after the interactive figure. */
+.concept-development .concept-part + .concept-part{margin-block-start:1.15rem}

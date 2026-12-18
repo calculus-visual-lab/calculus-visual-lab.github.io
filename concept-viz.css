@@ -4,7 +4,7 @@
 .calc-cv-img{container-type:inline-size;display:block;min-width:0;padding:0 .1rem}
 .calc-cv svg{display:block;width:100%;height:auto}
 .calc-cv-grid path{stroke:#d6e4da;stroke-width:1}
-.calc-cv-grid text{font:15px system-ui,sans-serif;fill:#4b6158}
+.calc-cv-grid text{font:15px var(--plot-type);fill:#4b6158}
 .calc-cv-ctrl{display:grid;align-items:center;grid-template-columns:auto minmax(2rem,1fr) minmax(2rem,max-content);gap:.7rem;padding:.4rem 0;color:#31574a}
 .calc-cv-ctrl label{font-weight:700;font-size:.9rem}
 .calc-cv-ctrl input{width:100%;margin:0;min-width:0;min-height:42px;accent-color:#145843}

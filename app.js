@@ -181,7 +181,7 @@ function showLesson(l){
  const visual=[window.CALC_CONCEPT_EXTRA,window.CALC_CONCEPT_VIZ].find(v=>v?.has(l.route));
  const prose=items(concept?.sections), proseBodies=new Set(prose.map(([,body])=>body)), proseBlock=([title,body])=>'<section class="concept-part"><h3>'+esc(title)+'</h3><p>'+inline(body)+'</p></section>';
  const hasTheory=items(l.blocks).some(b=>b.formula||b.tex||!proseBodies.has(typeof b==='string'?b:b.text));
- const steps=[[true,'lesson-concept','概念讲解'],[visual||inlineLab,'lesson-lab','图解'],[hasTheory,'lesson-theory','定义与推导'],[true,'lesson-bridge','知识衔接']];
+ const steps=[[true,'lesson-concept','概念讲解'],[visual||inlineLab,'lesson-lab','图解'],[prose.length>1,'lesson-development','概念展开'],[hasTheory,'lesson-theory','定义与推导'],[true,'lesson-bridge','知识衔接']];
  const jumpNav='<nav class="lesson-jumps" aria-label="本课内容">'+steps.filter(x=>x[0]).map(([,id,label])=>'<button type="button" data-lesson-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
  const figure=concept?.figure;
  const chartLead=figure?'<div class="figure-reading"><p id="figure-model"><strong>图中对象</strong> '+inline(figure.setup)+'</p><p id="figure-reading"><strong>操作与观察</strong> '+inline(figure.read)+'</p></div>':'';
@@ -194,7 +194,7 @@ function showLesson(l){
  main.innerHTML='<div class="lesson-wrap">'+miniNav(l)+'<article class="article"><div class="crumb"><span><a href="#home">学习路线</a></span><span>'+esc(l.module.title)+'</span><span>第 '+(index+1)+' / '+all.length+' 课</span></div><h1>'+esc(l.title)+'</h1>'
   +'<p class="lesson-lead">'+inline(concept?.lead||l.intro||l.module.summary)+'</p>'+preparationNote(l)+jumpNav
   +chunk('概念讲解',prose.slice(0,1).map(proseBlock).join(''),'concept-narrative','lesson-concept')
-  +visualBlock+prose.slice(1).map(proseBlock).join('')
+  +visualBlock+(prose.length>1?chunk('概念展开',prose.slice(1).map(proseBlock).join(''),'concept-development','lesson-development'):'')
   +(hasTheory?chunk('定义与推导',l.blocks.map((b,i)=>{const repeated=proseBodies.has(typeof b==='string'?b:b.text);if(repeated&&!(b.formula||b.tex))return '';return displayBlock(repeated?{...b,text:''}:b,/^(要点与适用条件|推导或读图)$/.test(b.title)?window.CALC_HEADS?.[l.route]?.[i]:null);}).join(''),'theory','lesson-theory'):'')
   +(pit?chunk('容易混淆的地方',(pit.title?'<h3>'+inline(pit.title)+'</h3>':'')+'<p>'+inline(pit.text)+'</p>','callout'):'')
   +chunk('知识衔接','<p>'+inline(concept?.bridge||'')+'</p>'+(next?'<a href="'+path(next)+'">下一课：'+esc(next.title)+'</a>':''),'concept-bridge','lesson-bridge')
